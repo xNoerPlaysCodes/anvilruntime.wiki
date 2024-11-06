@@ -1,6 +1,6 @@
 # AnvilRuntime
-<center><img src="https://raw.githubusercontent.com/xNoerPlaysCodes/anvilruntime/refs/heads/master/anvilge.nobg.png"></img></center>
-<center>Library for Making Games in C++ <b>Easy Fast & Free</b></center>
+<img src="https://raw.githubusercontent.com/xNoerPlaysCodes/anvilruntime/refs/heads/master/anvilge.nobg.png"></img><br>
+Library for Making Games in C++ <b>Easy Fast & Free</b>
 
 Welcome to the wiki! Feel free to edit and contribute!
 
