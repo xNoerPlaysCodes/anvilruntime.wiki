@@ -24,30 +24,45 @@ an implementation of anvil's custom ecs system
 <i>Contained in </i>`anvil::*`<i> namespace only</i>
 ```
 rgba_color    =       vec4<uint8_t>
-rgb_color     =       vec3<uint8_t>;
+rgb_color     =       vec3<uint8_t>
 
-vec2i_t       =       vec2<int32_t>;
-vec2f_t       =       vec2<float>;
-vec2d_t       =       vec2<double>;
+vec2i_t       =       vec2<int32_t>
+vec2f_t       =       vec2<float>
+vec2d_t       =       vec2<double>
 
-vec3i_t       =       vec3<int32_t>;
-vec3f_t       =       vec3<float>;
-vec3d_t       =       vec3<double>;
+vec3i_t       =       vec3<int32_t>
+vec3f_t       =       vec3<float>
+vec3d_t       =       vec3<double>
 
-ldouble_t     =       long double;
+ldouble_t     =       long double
 
-ibounding_box =       int_bounding_box;
-bounding_box  =       float_bounding_box;
+ibounding_box =       int_bounding_box
+bounding_box  =       float_bounding_box
+
+key_listener_t = std::function<void(const key_event &)>
+mouse_listener_t      = std::function<void(const mouse_event &)>
+mouse_move_listener_t = std::function<void(const mouse_move_event &)>
 ```
 
 ## Classes / Structs
 
 - `anvil::*`
     - `struct vec2<T>`
+        - `member: T x`
+        - `member: T y`
     - `struct vec3<T>`
+        - `member: T x`
+        - `member: T y`
+        - `member: T z`
     - `struct vec4<T>`
+        - `member: T x`
+        - `member: T y`
+        - `member: T z`
+        - `member: T a`
     - `struct int_bounding_box`
+        - `bool intersects(int_bounding_box &other)`
     - `struct float_bounding_box`
+        - `bool intersects (float_bounding_box &other)`
     - `class game`
         - `game()`
         - `game(std::string window_title, anvil::vec2i_t window_size)`
@@ -87,4 +102,91 @@ bounding_box  =       float_bounding_box;
         - `::tesselation_evaluation`
         - `::geometry`
         - `::compute (only if anvilruntime-agl is used)`
-    - `alright i will add some more later`
+    - `class shader`
+        - `shader(std::string glsl_code, anvil::shader_type type_of_shader)`
+    - `class sprite`
+        - `sprite(std::string filename)`
+        - `void save_to_file(std::string file) const`
+        - `void resize(anvil::vec2i_t new_size)`
+        - `void crop(anvil::vec2i_t origin_pos_from_top_left, anvil::vec2i_t extend)`
+        - `void fliph()`
+        - `void flipv()`
+        - `std::shared_ptr<anvil::texture> convert_to_texture()`
+    - `class font`
+        - `font(std::string filepath, int font_size)`
+    - `class texture`
+        - `none`
+    - `class audio_context`
+        - `audio_context() (nop)`
+    - `class audio`
+        - `audio(std::string path)`
+        - `void play()`
+        - `~audio() / void cleanup()`
+    - `class asset_manager`
+        - `asset_manager()`
+        - `asset_manager(std::chrono::seconds timeout)`
+        - `std::shared_ptr<audio> get_audio(int id)`
+        - `std::shared_ptr<texture> get_texture(int id)`
+        - `std::shared_ptr<font> get_font(int id)`
+        - `std::shared_ptr<shader> get_shader(int id)`
+        - `int add_audio(std::shared_ptr<audio>)`
+        - `int add_texture(std::shared_ptr<texture>)`
+        - `int add_font(std::shared_ptr<font>)`
+        - `int add_shader(std::shared_ptr<shader>)`
+        - `void init_audio_context()`
+        - `~asset_manager() / void cleanup()`
+- `anvil::io::*`
+    - `enum keyboard_key`
+        - `...`
+    - `enum mouse_button`
+        - `...`
+    - `enum modifier`
+        - `shift`
+        - `control`
+        - `alt`
+        - `super`
+        - `caps_lock`
+        - `num_lock`
+    - `enum action`
+        - `press`
+        - `repeat`
+        - `release`
+    - `struct key_event`
+        - `member: keyboard_key key`
+        - `member: io::action action`
+        - `member: std::vector<modifier> modifiers`
+        - `member: int scancode`
+    - `struct mouse_event`
+        - `member: mouse_button button`
+        - `member: io::action action`
+        - `member: std::vector<modifier> modifiers`
+    - `struct mouse_move_event`
+        - `anvil::vec2d_t position`
+- `anvil::ecs::*`
+    - `struct position2d<T>`
+        - `virtual anvil::vec2<T> get_position() const`
+        - `virtual void set_position(anvil::vec2<T>)`
+        - `virtual ~position2d() = default`
+    - `struct position3d<T>`
+        - `virtual anvil::vec3<T> get_position() const`
+        - `virtual void set_position(anvil::vec3<T>)`
+        - `virtual ~position3d() = default`
+    - `struct health<T>`
+        - `virtual T get_health() const`
+        - `virtual set_health(T)`
+        - `virtual ~health() = default`
+    - `struct durability<T>`
+        - `virtual T get_durability() const`
+        - `virtual void set_durability(T)`
+        - `virtual ~durability() = default`
+
+## Functions
+- `anvil::*`
+    - `none`
+- `anvil::io::*`
+    - `void add_listener(std::function<void(const key_event &)>)`
+    - `void add_listener(std::function<void(const mouse_event &)>)`
+    - `void add_listener(std::function<void(const mouse_move_event &)>)`
+    - `bool is_down(keyboard_key key)`
+- `anvil::ecs::*`
+    - `none`
