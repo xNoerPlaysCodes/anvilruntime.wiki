@@ -38,8 +38,10 @@ ldouble_t     =       long double
 
 ibounding_box =       int_bounding_box
 bounding_box  =       float_bounding_box
-
-key_listener_t = std::function<void(const key_event &)>
+```
+<i>Contained in </i>`anvil::io::*`<i> namespace only</i>
+```
+key_listener_t        = std::function<void(const key_event &)>
 mouse_listener_t      = std::function<void(const mouse_event &)>
 mouse_move_listener_t = std::function<void(const mouse_move_event &)>
 ```
